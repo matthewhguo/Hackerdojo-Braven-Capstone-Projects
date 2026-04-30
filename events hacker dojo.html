@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events | Hacker Dojo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #000;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 18%, rgba(241,38,109,0.12), transparent 18%),
+        linear-gradient(180deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.98) 100%),
+        #000;
+    }
+
+    .site-header {
+      height: 122px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ef2d72 0%, #cf1654 100%);
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 44px;
+      height: 44px;
+    }
+
+    .brand-text {
+      line-height: 1;
+    }
+
+    .brand-text div {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-text div + div {
+      margin-top: 3px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      padding-right: 32px;
+    }
+
+    .nav-link {
+      position: relative;
+      color: rgba(255,255,255,0.88);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-link.active {
+      color: #e61e61;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -18px;
+      width: 100%;
+      height: 3px;
+      background: #e61e61;
+      border-radius: 999px;
+    }
+
+    .menu-button {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 5px;
+      background: transparent;
+      border: none;
+    }
+
+    .menu-button span {
+      display: block;
+      width: 32px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+    }
+
+    .events-page {
+      padding: 88px 48px 56px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .events-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      color: #f1266d;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-title {
+      font-size: 74px;
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+      max-width: 760px;
+    }
+
+    .hero-title .accent {
+      display: block;
+      background: linear-gradient(180deg, #ff6ea7 0%, #f1266d 45%, #cf1654 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      color: rgba(255,255,255,0.7);
+      font-size: 19px;
+      line-height: 1.75;
+      max-width: 520px;
+    }
+
+    .events-grid {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .event-card {
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+      padding: 28px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-kicker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(241,38,109,0.16);
+      border: 1px solid rgba(241,38,109,0.3);
+      color: #ff84af;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .event-title {
+      margin-top: 18px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .event-meta {
+      margin-top: 14px;
+      color: rgba(255,255,255,0.55);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .event-desc {
+      margin-top: 18px;
+      color: rgba(255,255,255,0.72);
+      font-size: 16px;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .event-link {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(180deg, #ef2d72 0%, #d21859 100%);
+      box-shadow: 0 14px 30px rgba(194,22,79,0.2);
+      width: fit-content;
+    }
+
+    .community-band {
+      margin-top: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      background: rgba(255,255,255,0.03);
+      padding: 28px;
+    }
+
+    .community-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .community-copy {
+      margin-top: 14px;
+      max-width: 780px;
+      color: rgba(255,255,255,0.68);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .site-footer {
+      padding: 40px 48px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+    }
+
+    .site-footer div + div {
+      margin-top: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .main-nav {
+        display: none;
+      }
+
+      .site-header,
+      .events-page,
+      .site-footer {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .hero-grid,
+      .events-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 52px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero-title {
+        font-size: 42px;
+      }
+
+      .hero-copy,
+      .community-copy {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="10.html">
+        <div class="brand-mark">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round">
+            <path d="M18 23h62"></path>
+            <path d="M32 23v52"></path>
+            <path d="M68 23v52"></path>
+            <path d="M18 43h62"></path>
+            <path d="M50 23v32"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div>HACKER</div>
+          <div>DOJO</div>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a class="nav-link" href="10.html">Home</a>
+        <a class="nav-link active" href="events hacker dojo.html">Events</a>
+        <a class="nav-link" href="membership-pricing.html">Membership</a>
+        <a class="nav-link" href="Donate section.html">Donate</a>
+      </nav>
+
+      <button class="menu-button" aria-label="menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="events-page">
+        <div class="events-shell">
+          <div class="section-tag">Events & Hackathons</div>
+
+          <div class="hero-grid">
+            <div>
+              <h1 class="hero-title">
+                Find Your Next
+                <span class="accent">Build Night</span>
+              </h1>
+            </div>
+            <div>
+              <p class="hero-copy">
+                Hacker Dojo events are built to help people meet collaborators, test ideas, and keep momentum alive. Jump into hackathons, workshops, tournaments, and live sessions with other builders in the community.
+              </p>
+            </div>
+          </div>
+
+          <div class="events-grid">
+            <article class="event-card">
+              <div class="event-kicker">Hackathon</div>
+              <h2 class="event-title">AI Hackathon Weekend</h2>
+              <div class="event-meta">48 Hours · Teams Welcome</div>
+              <p class="event-desc">
+                Build AI-powered products with mentors, rapid demos, and a room full of people shipping in real time.
+              </p>
+              <a class="event-link" href="https://www.meetup.com/hackerdojo/" target="_blank" rel="noopener noreferrer">Sign Up</a>
+            </article>
+
+            <article class="event-card">
+              <div class="event-kicker">Tournament</div>
+              <h2 class="event-title">Coding Tournament Night</h2>
+              <div class="event-meta">Algorithms · Speed Rounds</div>
+              <p class="event-desc">
+                Compete through bracketed challenge rounds, sharpen problem-solving instincts, and win community bragging rights.
+              </p>
+              <a class="event-link" href="https://www.meetup.com/hackerdojo/" target="_blank" rel="noopener noreferrer">Register</a>
+            </article>
+
+            <article class="event-card">
+              <div class="event-kicker">Workshop</div>
+              <h2 class="event-title">Full Stack Build Session</h2>
+              <div class="event-meta">Mentored · Hands-on</div>
+              <p class="event-desc">
+                Join a guided workshop focused on building modern apps from scratch with other members and local mentors.
+              </p>
+              <a class="event-link" href="https://www.meetup.com/hackerdojo/" target="_blank" rel="noopener noreferrer">Join Event</a>
+            </article>
+
+            <article class="event-card">
+              <div class="event-kicker">Founder Night</div>
+              <h2 class="event-title">Startup Pitch Tournament</h2>
+              <div class="event-meta">Feedback · Live Audience</div>
+              <p class="event-desc">
+                Pitch your startup idea, get rapid feedback, and meet other founders, builders, and supporters in the dojo.
+              </p>
+              <a class="event-link" href="https://www.meetup.com/hackerdojo/" target="_blank" rel="noopener noreferrer">Apply</a>
+            </article>
+          </div>
+
+          <div class="community-band">
+            <h2 class="community-title">A calendar designed for people who actually build</h2>
+            <p class="community-copy">
+              Some nights are about shipping code. Some are about meeting your next collaborator. Some are about getting unstuck. The goal is the same across all of them: making Hacker Dojo a place where momentum feels contagious.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div>Hacker Dojo</div>
+        <div>855 Maude Ave, Mountain View, CA 94043</div>
+        <div>Public Hours 10 AM - 9 PM</div>
+        <div>Phone: (650) 429-8605</div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
